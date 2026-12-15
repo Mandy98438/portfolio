@@ -15,7 +15,7 @@ export function Nav() {
     <header className="sticky top-0 z-30 bg-bg/90">
       <nav aria-label="Main" className="mx-auto flex h-14 max-w-[1600px] items-center justify-end gap-1 px-3 font-mono text-sm sm:px-6">
         {items.map(({ href, label }) => {
-          const here = href === "/" ? path === "/" : path.startsWith(href) || (href === "/projects" && /^\/(notes|simulations)/.test(path));
+          const here = href === "/" ? path === "/" : path.startsWith(href) || (href === "/projects" && path.startsWith("/simulations"));
           return (
             <Link
               key={href}

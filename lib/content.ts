@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
-import type { Cluster, LibraryItem, Note, Photo, Project, Quote, SimPart, Simulation, Site, SkillRow, Status } from "./types";
+import type { Cluster, LibraryItem, Photo, Project, Quote, SimPart, Simulation, Site, SkillRow, Status } from "./types";
 import { CLUSTERS } from "./types";
 
 const root = path.join(process.cwd(), "content");
@@ -77,15 +77,6 @@ export function getSimulations(): Simulation[] {
     if (!STATUSES.includes(data.status)) throw new Error(`${file}: unknown status "${data.status}"`);
     return { ...data, slug, body, parts: data.parts ?? [], gallery: [...(data.gallery ?? []), ...photosIn("simulations", slug, data.title).filter((g) => !(data.parts ?? []).some((p: SimPart) => p.image === g.src))] } as unknown as Simulation;
   }).sort((a, b) => a.designator.localeCompare(b.designator, undefined, { numeric: true }));
-}
-
-export function getNotes(): Note[] {
-  return readMdx("notes")
-    .map(({ slug, file, data, body }) => {
-      need(data, ["code", "title", "date", "summary"], file);
-      return { ...data, slug, body, tags: data.tags ?? [], date: isoDate(data.date) } as unknown as Note;
-    })
-    .sort((a, b) => b.date.localeCompare(a.date));
 }
 
 export const getSite = () => readJson<Site>("site.json");

@@ -67,7 +67,6 @@ export type Simulation = {
   body: string;
 };
 
-export type Note = { slug: string; code: string; title: string; date: string; summary: string; tags: string[]; body: string };
 /** `logo` is a name from lib/logos.ts and `icon` one from components/Icon.tsx. `color` tints the symbol, or fills the chip in a "fields" row. */
 export type Skill = { name: string; logo?: string; icon?: string; color?: string };
 export type SkillRow = { label: string; look: "software" | "hardware" | "fields"; items: Skill[] };

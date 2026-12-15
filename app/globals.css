@@ -1,43 +1,43 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #0b0b0c;
-  --panel: #111113;
-  --grid: rgb(255 255 255 / 0.04);
-  --grid-minor: rgb(255 255 255 / 0.018);
+  --bg: #161616;
+  --panel: #222222;
+  --grid: rgb(255 255 255 / 0.045);
+  --grid-minor: transparent;
   --trace: rgb(230 230 230 / 0.18);
   /* Board colours are solid, so nothing behind the board shows through. */
-  --board: #0c1a15;
-  --deco: #2b5545;
-  --deco-part: #4f9478;
-  --net: #3d7861;
-  --part: #7cc9a6;
-  --part-fill: #070d0b;
-  --text: #ededed;
-  --muted: #8a8a8a;
-  --rule: #2a2a2d;
-  --copper: #c8873a;
-  --dither: #39393d;
+  --board: #1f1f1f;
+  --deco: #454545;
+  --deco-part: #8a8a8a;
+  --net: #7a7a7a;
+  --part: #f3efe4;
+  --part-fill: #161616;
+  --text: #f3efe4;
+  --muted: #a3a098;
+  --rule: #444444;
+  --copper: #00ff00;
+  --primary: #00ff00;
+  --dither: #3a3a3a;
   color-scheme: dark;
 }
 :root[data-layer="silk"] {
-  --bg: #fdfdfc;
-  --panel: #f5f5f3;
-  --grid: rgb(0 0 0 / 0.045);
-  --grid-minor: rgb(0 0 0 / 0.02);
-  --trace: rgb(60 60 60 / 0.36);
-  --board: #e4f0e9;
-  --deco: #a5c7b7;
-  --deco-part: #5c9a80;
-  --net: #7fb29c;
-  --part: #1f6b4e;
-  --part-fill: #fbfdfc;
-  --text: #101011;
-  --muted: #5f5f5f;
-  --rule: #d9d9d5;
-  /* Same copper, darkened to keep 4.5:1 on white. */
-  --copper: #8f5716;
-  --dither: #dcdcd8;
+  --bg: #f3efe4;
+  --panel: #e6e2d8;
+  --grid: rgb(0 0 0 / 0.05);
+  --trace: rgb(51 51 51 / 0.3);
+  --board: #f0f0f0;
+  --deco: #cccccc;
+  --deco-part: #666666;
+  --net: #8c8c8c;
+  --part: #111111;
+  --part-fill: #f3efe4;
+  --text: #111111;
+  --muted: #5e5e5e;
+  --rule: #b9b5aa;
+  /* Pure green can't be read as text on cream, so text and lines use a darker one. */
+  --copper: #087a08;
+  --dither: #d6d2c6;
   color-scheme: light;
 }
 
@@ -49,8 +49,8 @@
   --color-rule: var(--rule);
   --color-copper: var(--copper);
   --color-part: var(--part);
-  --font-sans: var(--font-inter), system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --font-sans: var(--font-code), ui-monospace, monospace;
+  --font-mono: var(--font-code), ui-monospace, monospace;
 }
 
 @layer base {
@@ -66,9 +66,27 @@
     background-size: 40px 40px, 40px 40px, 8px 8px, 8px 8px;
   }
   h1, h2, h3 { text-wrap: balance; }
-  :focus-visible { outline: 2px solid var(--copper); outline-offset: 3px; }
-  ::selection { background: var(--copper); color: var(--bg); }
+  :focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; box-shadow: 0 0 0 2px var(--text); }
+  ::selection { background: var(--primary); color: #111; }
 }
+
+/* ---------- Pixel headings ---------- */
+/* Unlayered so it beats the size and weight classes: the font has one weight, and faking bold blurs it. */
+#main :is(h1, h2, h3) { font-family: var(--font-pixel), monospace; font-weight: 400; letter-spacing: 0.02em; font-synthesis: none; }
+#main h1 { text-transform: uppercase; }
+#main h2:not(.font-mono) { font-size: 1.75rem; line-height: 1.05; }
+#main h3 { font-size: 1.4rem; line-height: 1.15; }
+
+/* ---------- Primary green fills ---------- */
+nav a[aria-current="page"], button[aria-pressed="true"] { background: var(--primary); color: #111; border-color: var(--text); }
+a:has(> .live) { background: var(--primary); color: #111; border-color: var(--text); }
+:is(a:has(> .live), button[aria-pressed="true"]) .text-muted { color: #111; }
+.prose a { color: var(--text); text-decoration-color: var(--copper); text-decoration-thickness: 2px; }
+.prose a:hover { background: var(--primary); color: #111; }
+
+/* Hovered links and buttons fill with the primary green. */
+:is(a, button).hover\:text-copper:hover { background: var(--primary); color: #111; }
+:is(a, button).hover\:text-copper:hover .text-muted { color: #111; }
 
 /* ---------- Board ---------- */
 .board-svg { fill: none; stroke: var(--deco); stroke-width: 1.2; }
@@ -81,7 +99,7 @@
 .board-svg .part { stroke: var(--part); stroke-width: 2.5; fill: var(--part-fill); transition: stroke 0.2s; }
 .board-svg .pin { stroke: none; fill: var(--part); transition: fill 0.2s; }
 .board-svg .mark { stroke: none; fill: var(--deco-part); font: 500 11px var(--font-mono); }
-.board-svg .silk { display: none; stroke: var(--net); stroke-width: 1.5; fill: var(--panel); font: 700 46px var(--font-sans); }
+.board-svg .silk { display: none; stroke: var(--net); stroke-width: 1.5; fill: var(--panel); font: 400 52px var(--font-pixel); }
 [data-layer="silk"] .board-svg .silk { display: block; }
 
 .pulse { stroke: var(--copper); stroke-width: 2.5; stroke-dasharray: 7 93; stroke-dashoffset: 7; opacity: 0; }

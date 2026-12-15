@@ -1,0 +1,18 @@
+---
+designator: J2
+title: Kard
+oneLiner: A builder for making and sharing digital cards.
+cluster: software
+status: draft
+notice: The live link and full write-up will be added here.
+icon: card
+stack: [Web app]
+features:
+  - Builds a digital card in the browser
+diagram:
+  nodes:
+    - { id: edit, label: Details, col: 0, row: 0 }
+    - { id: build, label: Card builder, col: 1, row: 0, main: true }
+    - { id: card, label: Digital card, col: 2, row: 0 }
+  links: [[edit, build], [build, card]]
+---

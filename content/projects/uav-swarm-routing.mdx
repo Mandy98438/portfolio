@@ -1,0 +1,26 @@
+---
+designator: AE1
+title: UAV swarm routing under jamming
+shortTitle: UAV swarm routing
+oneLiner: Research into keeping a drone swarm connected while its radio links are being jammed.
+cluster: robotics
+status: active
+notice: Research in progress. Results will be added here.
+icon: swarm
+stack: [UAV networks, Routing, Simulation]
+features:
+  - Treats the swarm as a network whose links can fail at any time
+  - Studies how routes recover when jamming takes links out
+diagram:
+  nodes:
+    - { id: swarm, label: UAV swarm, col: 0, row: 0 }
+    - { id: jam, label: Jammer, col: 0, row: 2 }
+    - { id: link, label: Link state, col: 1, row: 1 }
+    - { id: route, label: Routing, col: 2, row: 1, main: true }
+    - { id: net, label: Connected swarm, col: 3, row: 1 }
+  links: [[swarm, link], [jam, link], [link, route], [route, net]]
+pinout:
+  - { name: LINK, function: Which radios can currently hear each other }
+  - { name: JAM, function: Interference acting on those links }
+  - { name: ROUTE, function: Path chosen through the links that remain }
+---

@@ -1,0 +1,30 @@
+---
+code: AN-001
+title: Laying out a website like a circuit board
+date: 2026-12-15
+summary: How the board on the home page is drawn, and why every corner is cut at 45 degrees.
+tags: [svg, pcb, web]
+---
+
+The home page of this site is a circuit board, and the parts on it are the navigation. There is no image file behind it. The board is drawn from a list of coordinates.
+
+## One rule for every trace
+
+Each trace starts as a list of points joined by horizontal and vertical lines. A small function then cuts each corner at 45 degrees:
+
+```ts
+chamfer([[0, 0], [100, 0], [100, 80]], 14)
+// M0 0 L86 0 L100 14 L100 80
+```
+
+Every line on the board passes through that function, so a right-angle corner can't slip in.
+
+## Keeping a bus from crossing itself
+
+Eight traces leave the right side of `U1`, turn down, then turn right into `J1`. If they all turned at the same place they would overlap. If they turned in the wrong order they would cross.
+
+The top trace has to turn last. Each trace below it turns one step earlier, which keeps the whole bundle parallel from pin to pin.
+
+## Lighting a net
+
+Hovering a part lights every trace connected to it. A second copy of each trace sits on top with a short dash, and moving that dash along the path gives the pulse of current. When the visitor's system asks for reduced motion, the traces still change colour but nothing moves.

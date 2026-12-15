@@ -1,0 +1,13 @@
+---
+designator: SIM3
+title: Three-phase semiconverter
+summary: A half-controlled bridge that turns three-phase AC into adjustable DC. Pick a part to see what it does, and move the firing angle to change the result.
+status: draft
+icon: thyristor
+live: semiconverter
+parts:
+  - { name: Three-phase supply, text: "Three AC voltages, each a third of a cycle apart.", view: supply }
+  - { name: Gate pulses, text: "Each thyristor waits for its pulse. A larger firing angle makes the pulse arrive later.", view: gates }
+  - { name: Thyristors and diodes, text: "One thyristor and one diode carry the current at any moment. This shows whose turn it is.", view: switches }
+  - { name: DC output, text: "The voltage the load receives. Firing later cuts away more of the wave, so the average drops.", view: output }
+---

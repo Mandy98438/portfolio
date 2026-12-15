@@ -1,0 +1,18 @@
+{
+  "name": "mayank",
+  "title": "Mayank",
+  "role": "EEE undergrad / embedded AI",
+  "statement": "Builder. Enthusiastic developer. Embedded at the core. I'm something of a simulation myself.",
+  "currentlyBuilding": "uav-swarm-routing",
+  "links": {
+    "email": "mayankat10@gmail.com",
+    "github": "https://github.com/Mandy98438",
+    "linkedin": "https://www.linkedin.com/in/mayank-umrey-099493346/",
+    "x": ""
+  },
+  "experience": [
+    { "role": "Exam analytics and custom-exam modules", "org": "Genospark", "dates": "" },
+    { "role": "Presented work on orange-peel carbon dots as green optical limiters", "org": "Osmania University", "dates": "" },
+    { "role": "Undergraduate, Electrical and Electronics Engineering", "org": "", "dates": "" }
+  ]
+}

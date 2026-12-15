@@ -1,0 +1,23 @@
+---
+designator: MK1
+title: TinyML voice activator
+oneLiner: Voice activation that runs entirely on an ESP32, with no server in the loop.
+cluster: embedded-ai
+status: shipped
+icon: microphone
+stack: [ESP32, TinyML]
+features:
+  - Detects a spoken trigger on the microcontroller itself
+  - Keeps audio on the device
+diagram:
+  nodes:
+    - { id: mic, label: Microphone, col: 0, row: 0 }
+    - { id: feat, label: Audio features, col: 1, row: 0 }
+    - { id: net, label: TinyML model, sub: on ESP32, col: 2, row: 0, main: true }
+    - { id: out, label: Trigger, col: 3, row: 0 }
+  links: [[mic, feat], [feat, net], [net, out]]
+pinout:
+  - { name: MIC, function: Audio input }
+  - { name: NN, function: Keyword model running on the ESP32 }
+  - { name: TRIG, function: Output when the trigger is heard }
+---

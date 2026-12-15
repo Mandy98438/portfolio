@@ -1,0 +1,23 @@
+---
+designator: U5
+title: Wumpus World
+oneLiner: The classic cave-exploration puzzle from AI textbooks, written in Python for a course, and for fun.
+cluster: software
+status: shipped
+showcase: false
+icon: cave
+stack: [Python]
+features:
+  - Hides pits, gold and the Wumpus in a grid of rooms
+  - Gives only local clues, such as a breeze beside a pit or a stench beside the Wumpus
+diagram:
+  nodes:
+    - { id: world, label: Cave grid, col: 0, row: 0 }
+    - { id: sense, label: Clues, sub: breeze or stench, col: 1, row: 0 }
+    - { id: move, label: Next move, col: 2, row: 0, main: true }
+  links: [[world, sense], [sense, move]]
+pinout:
+  - { name: BREEZE, function: A pit is in a neighbouring room }
+  - { name: STENCH, function: The Wumpus is in a neighbouring room }
+  - { name: GLITTER, function: The gold is in this room }
+---

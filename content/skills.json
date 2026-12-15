@@ -1,0 +1,56 @@
+[
+  {
+    "label": "Software",
+    "look": "software",
+    "items": [
+      { "name": "Python", "logo": "python", "color": "#4b8bbe" },
+      { "name": "C", "logo": "c", "color": "#7f9cc0" },
+      { "name": "C++", "logo": "cplusplus", "color": "#3f84c4" },
+      { "name": "JavaScript", "logo": "javascript", "color": "#d9b400" },
+      { "name": "NumPy", "logo": "numpy", "color": "#3f9fc4" },
+      { "name": "Pandas", "logo": "pandas", "color": "#e0218a" },
+      { "name": "TensorFlow", "logo": "tensorflow", "color": "#f27405" },
+      { "name": "Keras", "logo": "keras", "color": "#e0352b" },
+      { "name": "PyTorch", "logo": "pytorch", "color": "#ee4c2c" },
+      { "name": "Linux", "logo": "linux" },
+      { "name": "GitHub", "logo": "github" },
+      { "name": "VS Code", "icon": "software", "color": "#2f8fd6" }
+    ]
+  },
+  {
+    "label": "Electronics and embedded",
+    "look": "hardware",
+    "items": [
+      { "name": "Jetson Nano", "logo": "nvidia", "color": "#6fae00" },
+      { "name": "ESP32", "logo": "espressif", "color": "#e7352c" },
+      { "name": "TinyML", "icon": "embedded-ai" },
+      { "name": "KiCad", "icon": "board", "color": "#5a76e0" },
+      { "name": "MATLAB", "icon": "simulation", "color": "#e0702a" },
+      { "name": "LabVIEW", "icon": "play", "color": "#d9a800" },
+      { "name": "SolidWorks", "icon": "cube", "color": "#e0352b" },
+      { "name": "AutoCAD", "logo": "autocad", "color": "#e0352b" },
+      { "name": "I2C", "icon": "bus" },
+      { "name": "Light sensors", "icon": "night-sky" },
+      { "name": "IR sensors", "icon": "sensor" },
+      { "name": "Motor drivers", "icon": "motor" }
+    ]
+  },
+  {
+    "label": "Fields I have worked in",
+    "look": "fields",
+    "items": [
+      { "name": "Robotics", "icon": "robotics", "color": "#f0913f" },
+      { "name": "Embedded systems", "icon": "projects", "color": "#f2cf4a" },
+      { "name": "Edge AI", "icon": "embedded-ai", "color": "#5fc48d" },
+      { "name": "Control systems", "icon": "loop", "color": "#6aa9f0" },
+      { "name": "Machine learning", "icon": "layers", "color": "#b493ea" },
+      { "name": "Power electronics", "icon": "thyristor", "color": "#ee7468" },
+      { "name": "UAV networks", "icon": "swarm", "color": "#f0913f" },
+      { "name": "Simulation", "icon": "simulation", "color": "#f2cf4a" },
+      { "name": "CAD design", "icon": "cube", "color": "#5fc48d" },
+      { "name": "Post-quantum cryptography", "icon": "lock", "color": "#6aa9f0" },
+      { "name": "Hackathons", "icon": "flag", "color": "#b493ea" },
+      { "name": "Automation", "icon": "motor", "color": "#ee7468" }
+    ]
+  }
+]

@@ -1,0 +1,29 @@
+---
+designator: U7
+title: Portfolio website
+oneLiner: This website. A portfolio laid out as a circuit board, where the parts on the board are the navigation.
+cluster: software
+status: active
+icon: board
+stack: [Next.js, TypeScript, Tailwind CSS, SVG, MDX]
+features:
+  - Draws the whole board as vector art, with every trace corner cut at 45 degrees
+  - Lights the connected traces when you hover a part
+  - Runs a live circuit simulation in the page
+  - Adds a project to the map from a single text file
+  - Switches between a dark copper layer and a light silkscreen layer
+diagram:
+  nodes:
+    - { id: files, label: Content files, sub: MDX and JSON, col: 0, row: 0 }
+    - { id: coords, label: Board coordinates, col: 0, row: 2 }
+    - { id: next, label: Next.js build, col: 1, row: 1, main: true }
+    - { id: pages, label: Static pages, col: 2, row: 1 }
+    - { id: browser, label: Browser, col: 3, row: 1 }
+  links: [[files, next], [coords, next], [next, pages], [pages, browser]]
+pinout:
+  - { name: NEXT, function: Next.js builds every page ahead of time }
+  - { name: TS, function: TypeScript for the board geometry and page logic }
+  - { name: TW, function: Tailwind CSS for layout and styling }
+  - { name: SVG, function: "Board, diagrams and icons" }
+  - { name: MDX, function: Project and note write-ups }
+---

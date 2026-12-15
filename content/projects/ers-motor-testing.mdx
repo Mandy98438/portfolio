@@ -1,0 +1,20 @@
+---
+designator: M1
+title: ERS motor-testing app
+oneLiner: Software for running and recording motor tests on an ERS.
+cluster: power
+alsoIn: [software]
+status: draft
+notice: The full write-up and photos will be added here.
+icon: motor
+stack: [Motor testing, Data logging]
+features:
+  - Puts motor tests and their readings in one app
+diagram:
+  nodes:
+    - { id: motor, label: Motor, col: 0, row: 0 }
+    - { id: meas, label: Measurements, col: 1, row: 0 }
+    - { id: app, label: Test app, col: 2, row: 0, main: true }
+    - { id: log, label: Results, col: 3, row: 0 }
+  links: [[motor, meas], [meas, app], [app, log]]
+---

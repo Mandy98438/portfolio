@@ -1,0 +1,12 @@
+---
+designator: SIM1
+title: "Three-phase inverter: 120° vs 180°"
+summary: The same six switches turn 24 V DC into three-phase AC in two ways. Only the time each switch stays on changes.
+status: shipped
+tool: PSIM
+icon: simulation
+live: inverter
+parts:
+  - { name: 120° conduction, text: "Two switches are on at a time and the third phase rests. Each phase swings to half the supply.", view: "120" }
+  - { name: 180° conduction, text: "Three switches are always on. Each phase climbs in steps to two thirds of the supply, closer to a sine wave.", view: "180" }
+---

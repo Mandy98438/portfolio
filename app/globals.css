@@ -1,0 +1,210 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #0b0b0c;
+  --panel: #111113;
+  --grid: rgb(255 255 255 / 0.04);
+  --grid-minor: rgb(255 255 255 / 0.018);
+  --trace: rgb(230 230 230 / 0.18);
+  /* Board colours are solid, so nothing behind the board shows through. */
+  --board: #0c1a15;
+  --deco: #2b5545;
+  --deco-part: #4f9478;
+  --net: #3d7861;
+  --part: #7cc9a6;
+  --part-fill: #070d0b;
+  --text: #ededed;
+  --muted: #8a8a8a;
+  --rule: #2a2a2d;
+  --copper: #c8873a;
+  --dither: #39393d;
+  color-scheme: dark;
+}
+:root[data-layer="silk"] {
+  --bg: #fdfdfc;
+  --panel: #f5f5f3;
+  --grid: rgb(0 0 0 / 0.045);
+  --grid-minor: rgb(0 0 0 / 0.02);
+  --trace: rgb(60 60 60 / 0.36);
+  --board: #e4f0e9;
+  --deco: #a5c7b7;
+  --deco-part: #5c9a80;
+  --net: #7fb29c;
+  --part: #1f6b4e;
+  --part-fill: #fbfdfc;
+  --text: #101011;
+  --muted: #5f5f5f;
+  --rule: #d9d9d5;
+  /* Same copper, darkened to keep 4.5:1 on white. */
+  --copper: #8f5716;
+  --dither: #dcdcd8;
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-rule: var(--rule);
+  --color-copper: var(--copper);
+  --color-part: var(--part);
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+@layer base {
+  html { scroll-padding-top: 5rem; background: var(--bg); }
+  body {
+    color: var(--text);
+    font-family: var(--font-sans);
+    background-color: var(--bg);
+    /* The editor grid: 8px minor, 40px major. */
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px),
+      linear-gradient(var(--grid-minor) 1px, transparent 1px), linear-gradient(90deg, var(--grid-minor) 1px, transparent 1px);
+    background-size: 40px 40px, 40px 40px, 8px 8px, 8px 8px;
+  }
+  h1, h2, h3 { text-wrap: balance; }
+  :focus-visible { outline: 2px solid var(--copper); outline-offset: 3px; }
+  ::selection { background: var(--copper); color: var(--bg); }
+}
+
+/* ---------- Board ---------- */
+.board-svg { fill: none; stroke: var(--deco); stroke-width: 1.2; }
+.board-svg .net { stroke: var(--net); stroke-width: 1.5; transition: stroke 0.2s; }
+.board-svg .via { stroke: var(--net); fill: var(--board); }
+.board-svg .inline { stroke: var(--deco-part); fill: var(--part-fill); }
+.board-svg .dots { fill: var(--net); stroke: none; }
+.board-svg .deco-body { stroke: var(--deco-part); fill: var(--part-fill); }
+.board-svg .edge-cuts { stroke: var(--part); stroke-width: 3; fill: var(--board); }
+.board-svg .part { stroke: var(--part); stroke-width: 2.5; fill: var(--part-fill); transition: stroke 0.2s; }
+.board-svg .pin { stroke: none; fill: var(--part); transition: fill 0.2s; }
+.board-svg .mark { stroke: none; fill: var(--deco-part); font: 500 11px var(--font-mono); }
+.board-svg .silk { display: none; stroke: var(--net); stroke-width: 1.5; fill: var(--panel); font: 700 46px var(--font-sans); }
+[data-layer="silk"] .board-svg .silk { display: block; }
+
+.pulse { stroke: var(--copper); stroke-width: 2.5; stroke-dasharray: 7 93; stroke-dashoffset: 7; opacity: 0; }
+@keyframes current { to { stroke-dashoffset: -93; } }
+.pulse-idle { opacity: 1; animation: current 7s linear infinite; }
+
+.stage:has(.hit-u1:is(:hover, :focus-visible)) .net-u1,
+.stage:has(.hit-u2:is(:hover, :focus-visible)) .net-u2,
+.stage:has(.hit-j1:is(:hover, :focus-visible)) .net-j1 { stroke: var(--copper); }
+.stage:has(.hit-u1:is(:hover, :focus-visible)) .part-u1,
+.stage:has(.hit-u2:is(:hover, :focus-visible)) .part-u2,
+.stage:has(.hit-j1:is(:hover, :focus-visible)) .part-j1 { stroke: var(--copper); }
+.stage:has(.hit-u1:is(:hover, :focus-visible)) .pulse-u1,
+.stage:has(.hit-u2:is(:hover, :focus-visible)) .pulse-u2,
+.stage:has(.hit-j1:is(:hover, :focus-visible)) .pulse-j1 {
+  opacity: 1; stroke: var(--text); animation: current 1.6s linear infinite;
+}
+.stage { container-type: inline-size; aspect-ratio: 16 / 9; width: max(960px, min(100vw - 32px, (100svh - 108px) * 16 / 9)); }
+
+/* ---------- Mobile chips: an IC with leads on both sides ---------- */
+@utility ic {
+  position: relative;
+  border: 1.5px solid var(--part);
+  background: var(--part-fill);
+  &::before, &::after {
+    content: ""; position: absolute; top: 12px; bottom: 12px; width: 10px;
+    background: repeating-linear-gradient(var(--part) 0 5px, transparent 5px 14px);
+  }
+  &::before { right: 100%; }
+  &::after { left: 100%; }
+  &:is(:hover, :focus-visible, :active) { border-color: var(--copper); }
+}
+
+/* ---------- Project map ---------- */
+.map { container-type: inline-size; position: relative; }
+.map-node { transition: opacity 0.2s, border-color 0.2s; }
+.map-node:is(:hover, :focus-visible) { z-index: 20; border-color: var(--copper); }
+.map-node .tip { visibility: hidden; opacity: 0; transition: opacity 0.15s; }
+.map-node:is(:hover, :focus-visible) .tip { visibility: visible; opacity: 1; }
+
+/* ---------- Roll list ---------- */
+.tape { border: 1px solid var(--part); background-color: var(--part-fill); color: var(--text); }
+.tape:is(:hover, :focus-visible) { border-color: var(--copper); }
+.tape-solid { background-color: var(--text); color: var(--bg); }
+.tape .pad { background: var(--part-fill); }
+.tape-solid .pad { background: var(--text); }
+.tape-grid { background-image: linear-gradient(var(--rule) 1px, transparent 1px), linear-gradient(90deg, var(--rule) 1px, transparent 1px); background-size: 7px 7px; }
+.tape-hatch { background-image: repeating-linear-gradient(135deg, var(--rule) 0 2px, transparent 2px 8px); }
+.tape-dots { background-image: radial-gradient(var(--muted) 1px, transparent 1.5px); background-size: 9px 9px; }
+
+/* ---------- Prose (MDX) ---------- */
+.prose { line-height: 1.7; max-width: 68ch; }
+.prose > * + * { margin-top: 1.1em; }
+.prose h2 { font-size: 1.3rem; font-weight: 600; margin-top: 2.2em; }
+.prose h3 { font-weight: 600; margin-top: 1.6em; }
+.prose a { color: var(--copper); text-decoration: underline; text-underline-offset: 3px; }
+.prose ul { list-style: square; padding-left: 1.2em; }
+.prose ol { list-style: decimal; padding-left: 1.4em; }
+.prose code { font-family: var(--font-mono); font-size: 0.88em; }
+.prose pre { overflow-x: auto; border: 1px solid var(--rule); background: var(--panel); padding: 1rem; line-height: 1.55; }
+.prose img { border: 1px solid var(--rule); }
+
+/* ---------- Skills: three moving rows ---------- */
+.skills-row { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); }
+.skills-track { display: flex; width: max-content; animation: slide var(--time) linear infinite; }
+.skills-track ul { display: flex; gap: 16px; padding: 4px 16px 4px 0; }
+.skills-row:nth-child(even) .skills-track { animation-direction: reverse; }
+.skills-row:hover .skills-track { animation-play-state: paused; }
+@keyframes slide { to { transform: translateX(-50%); } }
+.skill { display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 20px; white-space: nowrap; font-weight: 500; }
+.skill-software { border: 1px solid var(--rule); border-radius: 99px; background: var(--panel); }
+/* A chip with leads along its top and bottom edges. */
+.skill-hardware {
+  position: relative; height: 44px; margin: 7px 0; border: 1.5px solid var(--part); background: var(--part-fill); font-family: var(--font-mono); font-size: 14px;
+  &::before, &::after { content: ""; position: absolute; left: 10px; right: 10px; height: 6px; background: repeating-linear-gradient(90deg, var(--part) 0 5px, transparent 5px 14px); }
+  &::before { bottom: 100%; }
+  &::after { top: 100%; }
+}
+.skill-fields { border-radius: 99px; background: var(--fill); color: #0b0b0c; font-weight: 650; }
+/* With motion off, every skill is shown at once instead of sliding past. */
+@media (prefers-reduced-motion: reduce) { .skills-row { mask-image: none; } .skills-track { width: auto; } .skills-track ul { flex-wrap: wrap; } .skills-track ul + ul { display: none; } }
+[data-motion="off"] {
+  & .skills-row { mask-image: none; }
+  & .skills-track { width: auto; animation: none; }
+  & .skills-track ul { flex-wrap: wrap; }
+  & .skills-track ul + ul { display: none; }
+}
+
+/* ---------- Living background ---------- */
+.dither canvas { color: var(--dither); image-rendering: pixelated; }
+
+/* ---------- Icon and load motion ---------- */
+@keyframes draw { from { stroke-dasharray: 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1; stroke-dashoffset: 0; } }
+@keyframes blink { 50% { opacity: 0.15; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes nod { 50% { transform: translateY(-2px); } }
+@keyframes arm { 50% { transform: rotate(-22deg); } }
+@keyframes step { 0% { transform: none; } 25% { transform: translateY(-6px); } 50% { transform: translate(6px, -6px); } 75% { transform: translate(6px, -12px); } 100% { transform: translate(12px, -12px); } }
+@keyframes live { 0% { transform: none; opacity: 0.7; } 70%, 100% { transform: scale(2.6); opacity: 0; } }
+.icon * { transform-box: fill-box; transform-origin: center; }
+.icon .i-arm { transform-origin: 0% 100%; }
+:is(a, button):is(:hover, :focus-visible) {
+  & .i-draw { animation: draw 0.6s ease-out; }
+  & .i-blink { animation: blink 0.4s steps(2) 2; }
+  & .i-spin { animation: spin 1.2s linear infinite; }
+  & .i-nod { animation: nod 0.4s ease-in-out; }
+  & .i-arm { animation: arm 0.8s ease-in-out; }
+  & .i-step { animation: step 1.2s steps(1) forwards; }
+}
+.live { position: relative; }
+.live::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: currentColor; opacity: 0; animation: live 2.4s ease-out infinite; }
+/* The board powers up once when the home page opens. */
+.board-svg .net { animation: draw 1.2s ease-out backwards; }
+
+[data-motion="off"] .live::after, [data-motion="off"] .pulse-idle { animation: none; }
+[data-motion="off"] .pulse-idle { opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .pulse { display: none; }
+}
+
+/* ---------- Datasheet header drawing ---------- */
+.pkg-trace { transition: stroke 0.2s; }
+.stage-pkg:hover .pkg-trace { stroke: var(--copper); }
+.stage-pkg:hover .pkg-pulse { opacity: 1; stroke: var(--text); animation: current 1.6s linear infinite; }

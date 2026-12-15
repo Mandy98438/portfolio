@@ -1,0 +1,12 @@
+---
+designator: SIM2
+title: SEPIC converter
+summary: A DC converter that can raise or lower its input voltage without flipping the polarity. This one takes 12 V up to about 23 V.
+status: shipped
+tool: MATLAB Simulink
+icon: power
+live: sepic
+parts:
+  - { name: Output voltage, text: "It overshoots at switch-on, then settles. A longer on-time gives a higher output.", view: output }
+  - { name: One switching cycle, text: "Both inductors fill while the switch is on, then feed the load while it is off. This repeats 50,000 times a second.", view: cycle }
+---

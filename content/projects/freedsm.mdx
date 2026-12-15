@@ -1,0 +1,26 @@
+---
+designator: U4
+title: FreeDSM dark-sky meter
+oneLiner: A small meter that measures how dark the night sky is, built on an ESP32-C3 and a TSL2591 light sensor.
+cluster: embedded-ai
+status: draft
+notice: The full write-up, CAD and parts list will be added here.
+icon: night-sky
+stack: [ESP32-C3, TSL2591, I2C]
+features:
+  - Measures night-sky brightness with a TSL2591 light sensor
+  - Runs on a single ESP32-C3
+  - Connects sensor and controller over I2C
+diagram:
+  nodes:
+    - { id: sky, label: Night sky, col: 0, row: 0 }
+    - { id: tsl, label: TSL2591, sub: light sensor, col: 1, row: 0 }
+    - { id: esp, label: ESP32-C3, sub: controller, col: 2, row: 0, main: true }
+    - { id: out, label: Reading, col: 3, row: 0 }
+  links: [[sky, tsl], [tsl, esp], [esp, out]]
+pinout:
+  - { name: SDA, function: "I2C data, TSL2591 to ESP32-C3" }
+  - { name: SCL, function: I2C clock }
+  - { name: 3V3, function: Sensor and controller supply }
+  - { name: GND, function: Common ground }
+---

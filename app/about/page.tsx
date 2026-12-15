@@ -4,7 +4,7 @@ import { Portrait } from "@/components/Portrait";
 import { Skills } from "@/components/Skills";
 import { getAbout, getLibrary, getQuotes, getSite, getSkills } from "@/lib/content";
 
-export const metadata: Metadata = { title: "About" };
+export const metadata: Metadata = { title: "About", description: "EEE undergrad building where hardware meets software: background, skills and experience." };
 
 export default function About() {
   const library = getLibrary();

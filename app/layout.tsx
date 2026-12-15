@@ -13,6 +13,11 @@ const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains" }
 const site = getSite();
 
 export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
+  // Each page names its own address here, so copies of the site on other hosts don't compete with it.
+  alternates: { canonical: "./" },
+  openGraph: { type: "website", siteName: site.title, url: "./", images: [{ url: "/og.png", width: 1200, height: 630, alt: `A circuit board with the name ${site.name} and parts labelled projects, about and contact` }] },
+  twitter: { card: "summary_large_image" },
   title: { default: `${site.title}: ${site.role}`, template: `%s | ${site.title}` },
   description: site.statement,
 };

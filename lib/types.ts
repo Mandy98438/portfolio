@@ -82,6 +82,8 @@ export type LibraryItem = {
 export type Quote = { text: string; source: string };
 export type Links = { email: string; github: string; linkedin: string; x: string };
 export type Site = {
+  /** Where the site lives, used in link previews and the sitemap. */
+  url: string;
   name: string;
   title: string;
   role: string;

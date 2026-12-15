@@ -1,6 +1,6 @@
 # Portfolio
 
-A portfolio laid out as a circuit board. Next.js, TypeScript, Tailwind. The design brief is in `DESIGN.md`.
+A portfolio laid out as a circuit board. Next.js, TypeScript, Tailwind.
 
 ```
 npm install

@@ -1,20 +1,31 @@
 ---
 designator: M1
 title: ERS motor-testing app
-oneLiner: Software for running and recording motor tests on an ERS.
+oneLiner: Takes a repaired motor through every test an Electrical Repair Shop (ERS) needs before it goes back to work.
 cluster: power
 alsoIn: [software]
-status: draft
-notice: The full write-up and photos will be added here.
+status: shipped
 icon: motor
-stack: [Motor testing, Data logging]
+stack: [Next.js, TypeScript, PostgreSQL, Prisma]
+date: 2026-07-29
+repo: https://github.com/Mandy98438/ERS-Testing
+demo: https://ers-testing.vercel.app/guest
 features:
-  - Puts motor tests and their readings in one app
+  - Covers 15 tests for DC motors and 13 for AC motors, in three stages
+  - Keeps the next stage locked until every test in the current one passes
+  - Works out results from the readings and suggests pass or fail
+  - Refuses readings from an instrument whose calibration has expired
+  - Lets customers check progress with a project ID and access code
 diagram:
   nodes:
-    - { id: motor, label: Motor, col: 0, row: 0 }
-    - { id: meas, label: Measurements, col: 1, row: 0 }
-    - { id: app, label: Test app, col: 2, row: 0, main: true }
-    - { id: log, label: Results, col: 3, row: 0 }
-  links: [[motor, meas], [meas, app], [app, log]]
+    - { id: motor, label: Motor arrives, col: 0, row: 0 }
+    - { id: pre, label: Pre-test, sub: power off, col: 1, row: 0 }
+    - { id: mid, label: Intermediate, sub: no load, col: 2, row: 0, main: true }
+    - { id: fin, label: Final, sub: rated load, col: 3, row: 0 }
+    - { id: rep, label: Signed report, col: 4, row: 0 }
+  links: [[motor, pre], [pre, mid], [mid, fin], [fin, rep]]
 ---
+
+Each test is described in a configuration file: what to measure, how to calculate the result and what counts as a pass. The app builds the entry form from that file, so adding a test doesn't need a new page.
+
+A failed test puts the whole job on hold. That is strict, but it stops a motor from being run at full load before its insulation has been checked.

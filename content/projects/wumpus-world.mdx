@@ -1,23 +1,27 @@
 ---
 designator: U5
 title: Wumpus World
-oneLiner: The classic cave-exploration puzzle from AI textbooks, written in Python for a course, and for fun.
+oneLiner: The classic cave-exploration puzzle from AI textbooks, rebuilt in Python with a Minecraft theme. Made with a classmate for a course, and for fun.
 cluster: software
 status: shipped
 showcase: false
 icon: cave
-stack: [Python]
+stack: [Python, tkinter]
+date: 2026-11-11
+repo: https://github.com/Mandy98438/wumpus-world
 features:
-  - Hides pits, gold and the Wumpus in a grid of rooms
-  - Gives only local clues, such as a breeze beside a pit or a stench beside the Wumpus
+  - Hides lava, a Creeper and a diamond on a grid you explore one block at a time
+  - Gives only local clues, such as heat beside lava or a hiss beside the Creeper
+  - Checks that every world can be won before the game starts
+  - Moves the Creeper as you play, and more often at night
 diagram:
   nodes:
-    - { id: world, label: Cave grid, col: 0, row: 0 }
-    - { id: sense, label: Clues, sub: breeze or stench, col: 1, row: 0 }
+    - { id: world, label: Hidden grid, col: 0, row: 0 }
+    - { id: sense, label: Clues, sub: heat or hiss, col: 1, row: 0 }
     - { id: move, label: Next move, col: 2, row: 0, main: true }
   links: [[world, sense], [sense, move]]
 pinout:
-  - { name: BREEZE, function: A pit is in a neighbouring room }
-  - { name: STENCH, function: The Wumpus is in a neighbouring room }
-  - { name: GLITTER, function: The gold is in this room }
+  - { name: HEAT, function: Lava is on a neighbouring block }
+  - { name: HISS, function: The Creeper is on a neighbouring block }
+  - { name: SHINE, function: The diamond is on this block }
 ---

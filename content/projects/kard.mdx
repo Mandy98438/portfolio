@@ -1,18 +1,28 @@
 ---
 designator: J2
 title: Kard
-oneLiner: A builder for making and sharing digital cards.
+oneLiner: A digital identity card you share with one link or QR code, and update in one place.
 cluster: software
-status: draft
-notice: The live link and full write-up will be added here.
+status: shipped
 icon: card
-stack: [Web app]
+stack: [Next.js, TypeScript, tRPC, Prisma, Tailwind]
+date: 2026-07-03
+repo: https://github.com/Mandy98438/synopsis12
+demo: https://synopsis12-web.vercel.app/demo
 features:
-  - Builds a digital card in the browser
+  - Gives every card its own link, short code and QR code
+  - Saves the card to a phone's contacts, with no app needed
+  - Comes in dark, light and glass looks
+  - Shows the owner how often the card and its links are opened
 diagram:
   nodes:
-    - { id: edit, label: Details, col: 0, row: 0 }
-    - { id: build, label: Card builder, col: 1, row: 0, main: true }
-    - { id: card, label: Digital card, col: 2, row: 0 }
-  links: [[edit, build], [build, card]]
+    - { id: edit, label: Your details, col: 0, row: 0 }
+    - { id: card, label: Kard, col: 1, row: 0, main: true }
+    - { id: link, label: Link or QR code, col: 2, row: 0 }
+    - { id: contact, label: Saved contact, col: 3, row: 0 }
+  links: [[edit, card], [card, link], [link, contact]]
 ---
+
+The glass look picks its colours from the card's photo, then chooses black or white text to suit them.
+
+The contact file is made in the visitor's browser, so saving someone's details doesn't need a request to the server.
